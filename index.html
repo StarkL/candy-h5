@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8" />
 
+    <!-- 添加 viewport 设置以便在移动设备上正确缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+
 	<!-- This ensures the canvas works on IE9+.  Don't remove it! -->
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 
@@ -14,8 +17,41 @@
 
     <!-- This outlines the canvas with a black border and makes the page background black. -->
 	<style type="text/css">
-		body { background-color: black; color: white; }
-		canvas { -ms-touch-action: none; }
+		html, body {
+			height: 100%;
+			margin: 0;
+			padding: 0;
+			background-color: black;
+			color: white;
+			overflow: hidden;
+		}
+
+		#c2canvasdiv {
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			position: relative;
+		}
+
+		canvas {
+			-ms-touch-action: none;
+			display: block;
+			width: 100% !important;
+			height: 100% !important;
+			position: absolute;
+			top: 0;
+			left: 0;
+			z-index: 1;
+		}
+
+		.center-div {
+			text-align: center;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
 	</style>
 
 
@@ -23,7 +59,8 @@
 
 <body>
 	<div id="fb-root"></div>
-	<div style="text-align: center;">
+	<!-- 修改容器div的样式 -->
+	<div class="center-div">
 
 	<script>
 	// Issue a warning if trying to preview an exported project on disk.
@@ -37,11 +74,11 @@
 	</script>
 
 		<!-- The canvas must be inside a div called c2canvasdiv -->
-		<div id="c2canvasdiv" style="margin: 0 auto; width: 496px; height: 800px;">
+		<div id="c2canvasdiv">
 
 			<!-- The canvas the project will render to.  If you change its ID, don't forget to change the
 			ID the runtime looks for in the jQuery ready event (above). -->
-			<canvas id="c2canvas" width="496" height="800">
+			<canvas id="c2canvas" width="992" height="1600">
 
 			</canvas>
 
@@ -69,6 +106,18 @@
 		{
 			// Create new runtime using the c2canvas
 			cr_createRuntime("c2canvas");
+
+			// 添加窗口大小改变事件处理
+			window.addEventListener('resize', function() {
+				var canvas = document.getElementById('c2canvas');
+				var container = document.getElementById('c2canvasdiv');
+
+				// 调整canvas尺寸以适应容器
+				canvas.style.width = '100%';
+				canvas.style.height = '100%';
+
+				// 如果需要，可以在这里添加其他调整逻辑
+			});
 		});
 
 		// Pause and resume on page becoming visible/invisible
